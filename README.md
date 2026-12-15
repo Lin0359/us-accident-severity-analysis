@@ -1,17 +1,24 @@
 # U.S. Traffic Accident Severity
 
-An exploratory machine-learning project on whether weather, road context, and time features can distinguish severe crashes in the U.S. The goal is to examine the limits of environmental prediction, not to build a tool for safety decisions.
+How well can weather, road features, and time of day distinguish crashes labeled severe from other crashes? I explored this question using 20,000 U.S. crash records. The main evaluation question was how often the model missed severe cases, since overall accuracy can hide these errors.
 
 **Published write-up:** [What Makes a Traffic Accident Severe? A Data-Driven Look at the Limits of Environmental Prediction](https://medium.com/@hl6673510359/what-makes-a-traffic-accident-severe-a-data-driven-look-at-the-limits-of-environmental-prediction-44431202a643)  
 **Dataset:** [US Accidents (2016–2023), Kaggle](https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents)
 
-## Project snapshot
+## Course report and public code
 
-The original report describes a 20,000-row sample and groups dataset severity labels 1–2 as non-severe and 3–4 as severe. The model uses weather, road indicators, twilight, and time features. It does not include driver behavior, speed, or traffic density, and cannot support causal or operational conclusions.
+| Work | Methods and outputs |
+| --- | --- |
+| [Course report](https://medium.com/@hl6673510359/what-makes-a-traffic-accident-severe-a-data-driven-look-at-the-limits-of-environmental-prediction-44431202a643) | Logistic regression and random forest on a sample of 20,000 records. The report groups severity labels 1 and 2 together and treats 3 and 4 as severe. |
+| Course visualizations | I used Tableau to compare crash patterns across weather and road conditions. The workbook is not included here. |
+| [Python analysis](severity_model.py) | Histogram gradient boosting with a stratified train/test split. The script generates charts, a classification report, and examples of misclassified crashes. |
 
-The figures below are historical outputs from an earlier run. They are retained as part of the school project and are not claimed to have been regenerated from the current script.
+The Python script uses a different model from the report. Its outputs cannot reproduce the report’s model comparisons. The data also lack driver behavior, speed, and traffic density, which limits what the analysis can explain.
 
-## Existing visualizations
+## Historical figures
+
+These charts come from an earlier run. The exact version that produced them is unconfirmed.
+
 
 ### Original severity distribution
 
@@ -55,7 +62,7 @@ Set --max-rows 0 to read all usable rows. The full file is large and can require
 
 ## Reproducibility and interpretation notes
 
-- The published report describes Logistic Regression and Random Forest; the current script uses HistGradientBoosting. The historical figures and sample error table may come from a different version, so they are not presented as current script results.
+- The sample error table is also a historical output. Use the generated files in `outputs/` to review errors from a new run.
 - The default sample follows file order and may overrepresent early rows. Results can change with the downloaded file version and row ordering.
 - A stratified random split does not test performance in unseen regions or future time periods.
 - The Kaggle Severity field is a dataset label. Confirm its definition before interpreting it as injury severity.
